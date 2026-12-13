@@ -59,7 +59,6 @@ const ok = (label, cond, extra = "") => {
   else gagal++;
   const tanda = cond ? "PASS" : blok ? "BLOK" : "FAIL";
   console.log(`${tanda}  ${label}${extra ? "  — " + extra : ""}${blok ? `  [diblokir: ${blokirTerakhir}]` : ""}`);
-  blokirTerakhir = null;
 };
 
 // Pemeriksaan yang bergantung pada hasil pemeriksaan sebelumnya. Bila sumber
@@ -80,11 +79,17 @@ const tools = (await call("tools/list", {})).result.tools;
 ok("tools/list", tools.length === 32, tools.map((t) => t.name).join(", "));
 
 async function tool(name, args) {
+  // Penanda blokir berlaku untuk semua pemeriksaan atas hasil panggilan ini, dan hanya itu.
+  blokirTerakhir = null;
   const r = await call("tools/call", { name, arguments: args });
   const teks = r.result?.content?.[0]?.text || "";
   const m = teks.match(POLA_BLOKIR);
   if (m) {
-    const host = teks.match(/([a-z0-9-]+(?:\.[a-z0-9-]+)+\.(?:go\.id|or\.id|id|com|org|io))/i)?.[1] || "sumber";
+    // Host diambil dari kalimat penolakannya sendiri, bukan domain pertama di teks.
+    const host =
+      teks.match(/([a-z0-9.-]+\.[a-z]{2,}) (?:memasang tantangan|sedang membatasi)/i)?.[1] ||
+      teks.match(/HTTP 403 dari ([a-z0-9.-]+\.[a-z]{2,})/i)?.[1] ||
+      "sumber";
     hostDiblokir.add(host);
     blokirTerakhir = host;
   }
@@ -108,7 +113,9 @@ if (uu) {
 
 const pdf = detail.berkas?.find((b) => b.kategori === "Peraturan");
 if (pdf) {
-  const teks = await tool("teks_peraturan", { url_pdf: pdf.url, cari: "Pasal 1", maks_karakter: 1200 });
+  // Bukan "Pasal 1": pada PDF UU 27/2022 judul itu terbaca OCR sebagai "Pasal I". Sebelum 0.8.2
+  // uji ini lulus hanya karena "Pasal 1" ikut mencocokkan "Pasal 10" dan seterusnya.
+  const teks = await tool("teks_peraturan", { url_pdf: pdf.url, cari: "Pasal 46", maks_karakter: 1200 });
   ok("teks_peraturan", (teks.isi?.length || 0) > 0, `${teks.total_halaman} hlm, halaman ${teks.halaman_dikembalikan}`);
 } else lewati("teks_peraturan", "peraturan.bpk.go.id", "tidak ada PDF peraturan");
 
