@@ -48,7 +48,8 @@ export function extractPdfIsolated(data, limits = PDF_LIMITS, workerUrl = new UR
     }, WATCHDOG_MS);
     watchdog.unref();
     worker.once("message", result => finish(result.error ? new Error(result.error) : null, result));
-    worker.once("error", () => finish(new Error("PDF_RESOURCE_LIMIT")));
+    // Galat asli disimpan sebagai cause: CI sesekali mendapat galat worker yang penyebabnya belum terlacak.
+    worker.once("error", (cause) => finish(new Error("PDF_RESOURCE_LIMIT", { cause })));
     worker.once("exit", () => finish(new Error("PDF_WORKER_EXIT")));
   });
 }
