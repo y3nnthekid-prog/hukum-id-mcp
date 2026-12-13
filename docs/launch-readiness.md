@@ -7,7 +7,7 @@ Label production-ready dilarang sebelum semua gate berikut memiliki bukti:
 - [x] Klaim AI tanpa dukungan tekstual dibuang dan hasilnya abstain.
 - [ ] Recall top-5 >=95%; locator pasal/ayat/halaman >=99%.
 - [x] Fixture PDF scan, dua kolom, halaman kosong, teks Arab, dan tanggal mustahil lulus.
-- [ ] SSRF IPv4/IPv6, DNS rebinding, redirect, PDF bomb, traversal, token leakage, prompt
+- [x] SSRF IPv4/IPv6, DNS rebinding, redirect, PDF bomb, traversal, token leakage, prompt
   injection, dan horizontal access control lulus.
 - [x] Contract test Web/API/local MCP/remote MCP lulus untuk corpus release yang sama.
 - [x] 50 pengguna serentak: error 0%; median p95 search 65,57 ms dan exact 58,77 ms.
@@ -22,6 +22,7 @@ canary terjadwal agar CI deterministik dan situs publik tidak dibebani setiap co
 
 Bukti perintah, nama uji, angka, dan batas klaim dicatat di
 [quality-gate-evidence.md](quality-gate-evidence.md) dan
-[performance-evidence.md](performance-evidence.md). Gate keamanan gabungan masih dibiarkan
-terbuka: SSRF, redirect, response bomb, traversal, prompt injection, redaction, dan akses
-horizontal sudah diuji, tetapi PDF decompression bomb belum memiliki harness terisolasi.
+[performance-evidence.md](performance-evidence.md). Gate keamanan gabungan ditutup pada
+13 Desember 2026 setelah PDF decompression bomb punya uji yang merah bila pagarnya dilepas.
+Uji itu sekaligus menemukan bahwa batas heap worker tidak membatasi memori hasil
+dekompresi; pengawas memori eksternal ditambahkan untuk menutupnya.

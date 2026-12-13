@@ -12,6 +12,7 @@ pemerintah.
 | Kontrak lintas kanal | `test/mcp-contract.test.ts` | Web client, REST, MCP stdio, dan remote Streamable HTTP mempertahankan evidence ID yang sama pada `fixture-release-2026-09-06`. |
 | Beban API | `npm run test:load` | Tiga gelombang × 50 request per jalur; error 0%; median p95 search 65,57 ms, exact 58,77 ms; egress 0. |
 | Web vitals | `npm run test:web-vitals` | Tiga browser independen; LCP terburuk 2.192 ms, INP terburuk 144 ms; egress 0. |
+| PDF decompression bomb | `test/pdf-limits.test.ts` | PDF 160 KB berisi stream FlateDecode rasio ~1:1000 (160 MB terdekompresi) ditolak `PDF_MEMORY_LIMIT` oleh pengawas memori eksternal worker; tanpa pengawas, bom yang sama lolos sampai habis didekompresi. Uji merah saat pengawas dilepas (diperiksa 13 Des 2026). |
 | Regresi keseluruhan | `npm run verify` | Lint, OpenAPI, seluruh test deterministik, TypeScript strict, build API dan Web lulus. |
 
 ## Cacat yang ditemukan
@@ -32,11 +33,15 @@ pemerintah.
   setiap request. Endpoint REST exact yang tipis kini memanggil legal core yang sama; baseline
   remote MCP 470,99 ms tetap dicatat sebagai utang optimasi.
 
+- `resourceLimits` worker PDF hanya membatasi heap V8. Hasil dekompresi stream disimpan di
+  ArrayBuffer (memori eksternal), sehingga PDF 510 KB pernah membengkakkan proses ke 1,1 GB
+  RSS dalam percobaan 13 Des 2026. Pada mode pilot-vm yang dibatasi MemoryMax 450 MB, satu
+  unggahan seperti ini cukup untuk mematikan layanan. Kini `extractPdfIsolated` membaca
+  `worker.getHeapStatistics()` tiap 25 ms dan menghentikan worker di atas 96 MB memori eksternal.
+
 ## Gate yang belum ditutup
 
 - 300 golden query dan recall/akurasi locator harus dinilai ahli hukum nasional dan ahli HES.
-- PDF decompression bomb masih membutuhkan worker terisolasi dengan batas memori/waktu; batas
-  upload 25 MB saja belum cukup membuktikan ketahanan terhadap rasio dekompresi ekstrem.
 - Lifecycle seluruh blob turunan dan cache setelah 24 jam harus dibuktikan end-to-end di Azure.
 - Canary, rollback, alert, budget, dan observability harus diuji pada langganan Azure aktif.
 

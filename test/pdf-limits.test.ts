@@ -68,3 +68,37 @@ test("a supplied PDF buffer takes precedence over an earlier URL extraction cach
   const second = await halamanPdf({ url_pdf, buffer: new Uint8Array(PDF_FIXTURES.halamanKosongDiTengah) });
   assert.equal(second.total_halaman, 3);
 });
+
+// PDF kecil berisi stream FlateDecode rasio ~1:1000. Hasil dekompresinya disimpan di
+// ArrayBuffer, di luar heap V8, sehingga resourceLimits worker tidak membatasinya.
+// Stream dikompresi bertahap supaya uji sendiri tidak memegang ratusan MB.
+async function pdfBomDekompresi(mb: number): Promise<Uint8Array> {
+  const { createDeflate } = await import("node:zlib");
+  const deflate = createDeflate({ level: 9 });
+  const potongan: Buffer[] = [];
+  deflate.on("data", (d: Buffer) => potongan.push(d));
+  const selesai = new Promise((r) => deflate.on("end", r));
+  const satuMb = Buffer.alloc(1024 * 1024, 0x20);
+  for (let i = 0; i < mb; i++) if (!deflate.write(satuMb)) await new Promise((r) => deflate.once("drain", r));
+  deflate.end();
+  await selesai;
+  const z = Buffer.concat(potongan);
+  const kepala =
+    "%PDF-1.7\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n" +
+    "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n" +
+    "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R >>\nendobj\n" +
+    `4 0 obj\n<< /Length ${z.length} /Filter /FlateDecode >>\nstream\n`;
+  const ekor = "\nendstream\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n";
+  return new Uint8Array(Buffer.concat([Buffer.from(kepala, "latin1"), z, Buffer.from(ekor, "latin1")]));
+}
+
+test("a decompression bomb is stopped by the external-memory watchdog, not by the heap limit", { timeout: 60000 }, async () => {
+  const bom = await pdfBomDekompresi(160);
+  assert.ok(bom.byteLength < 400 * 1024, `bom harus kecil, ternyata ${bom.byteLength} byte`);
+  assert.ok(bom.byteLength < PDF_LIMITS.maxBytes);
+  await assert.rejects(extractPdfIsolated(bom), /PDF_MEMORY_LIMIT/);
+  // Tanpa pengawas, heap limit saja meloloskan bom ini sampai habis didekompresi.
+  // Bila uji ini merah, pagar memori eksternal adalah satu-satunya yang menahannya.
+  const tanpaPengawas = await extractPdfIsolated(bom, { ...PDF_LIMITS, maxExternalMb: Number.POSITIVE_INFINITY });
+  assert.equal(tanpaPengawas.total_halaman, 1);
+});

@@ -15,8 +15,14 @@ import { createHash } from "node:crypto";
 const PDF_PROFILE = JSON.parse(readFileSync(new URL("../pdf-profile.json", import.meta.url), "utf8"));
 export const PDF_EXTRACTION_PROFILE = createHash("sha256").update(JSON.stringify(PDF_PROFILE)).digest("hex");
 
-export const PDF_LIMITS = { maxBytes: 16 * 1024 * 1024, maxPages: 600, maxChars: 4_000_000, maxPageChars: 150_000, maxPageItems: 100_000, timeoutMs: 45_000 };
+export const PDF_LIMITS = { maxBytes: 16 * 1024 * 1024, maxPages: 600, maxChars: 4_000_000, maxPageChars: 150_000, maxPageItems: 100_000, timeoutMs: 45_000, maxExternalMb: 96 };
 const WORKER_RESOURCE_LIMITS = { maxOldGenerationSizeMb: 96, stackSizeMb: 4 };
+// resourceLimits hanya membatasi heap V8. Hasil dekompresi stream PDF disimpan di
+// ArrayBuffer (memori eksternal), sehingga PDF 0,5 MB berisi stream FlateDecode rasio
+// 1:1000 pernah membengkakkan proses ke 1,1 GB. Heap statistics worker tetap bisa
+// dibaca saat worker sibuk, jadi memori eksternalnya diawasi dan worker dihentikan
+// begitu melewati batas.
+const WATCHDOG_MS = 25;
 
 export function extractPdfIsolated(data, limits = PDF_LIMITS, workerUrl = new URL("./pdf-worker.js", import.meta.url)) {
   if (data.byteLength > limits.maxBytes) return Promise.reject(new Error("PDF_BYTE_LIMIT"));
@@ -25,11 +31,22 @@ export function extractPdfIsolated(data, limits = PDF_LIMITS, workerUrl = new UR
     let settled = false;
     const finish = (error, result) => {
       if (settled) return;
-      settled = true; clearTimeout(timer);
+      settled = true; clearTimeout(timer); clearInterval(watchdog);
       void worker.terminate().catch(() => undefined);
       if (error) reject(error); else resolve(result);
     };
     const timer = setTimeout(() => finish(new Error("PDF_DEADLINE")), limits.timeoutMs);
+    const maxExternal = (limits.maxExternalMb ?? PDF_LIMITS.maxExternalMb) * 1024 * 1024;
+    let probing = false;
+    const watchdog = setInterval(() => {
+      if (probing || settled) return;
+      probing = true;
+      worker.getHeapStatistics()
+        .then(stats => { if (stats.external_memory > maxExternal) finish(new Error("PDF_MEMORY_LIMIT")); })
+        .catch(() => undefined)
+        .finally(() => { probing = false; });
+    }, WATCHDOG_MS);
+    watchdog.unref();
     worker.once("message", result => finish(result.error ? new Error(result.error) : null, result));
     worker.once("error", () => finish(new Error("PDF_RESOURCE_LIMIT")));
     worker.once("exit", () => finish(new Error("PDF_WORKER_EXIT")));
