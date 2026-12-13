@@ -27,6 +27,8 @@ function cacheBeku() {
 
 /** Umur simpan ditentukan seberapa mungkin isinya berubah. */
 export function umurSimpan(url) {
+  // Naskah impor pengguna dikunci dengan sidik isinya dan tidak bisa diambil ulang dari jaringan.
+  if (/^lokal::sha256:/.test(url)) return 3650 * HARI;
   if (/https:\/\/jdihn\.go\.id\/(?:search|doc\/)/i.test(url)) return 7 * HARI;
   if (/\.pdf(\?|$)/i.test(url) || /\/Download\//i.test(url) || /putusan\/download\//i.test(url))
     return 60 * HARI; // salinan resmi yang sudah diundangkan/diucapkan: praktis abadi

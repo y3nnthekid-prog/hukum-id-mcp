@@ -102,3 +102,19 @@ test("a decompression bomb is stopped by the external-memory watchdog, not by th
   const tanpaPengawas = await extractPdfIsolated(bom, { ...PDF_LIMITS, maxExternalMb: Number.POSITIVE_INFINITY });
   assert.equal(tanpaPengawas.total_halaman, 1);
 });
+
+test("an imported local PDF keyed by its own SHA-256 stays readable from the text cache", async () => {
+  const data = new Uint8Array(PDF_FIXTURES.duaKolom);
+  const kunci = `lokal::sha256:${createHash("sha256").update(data).digest("hex")}`;
+  await halamanPdf({ url_pdf: kunci, buffer: data });
+  // Tanpa buffer, satu-satunya jalan adalah cache: jaringan tidak mengenal skema lokal.
+  const ulang = await halamanPdf({ url_pdf: kunci });
+  assert.equal(ulang.dari_cache, true);
+  assert.equal(ulang.total_halaman, 1);
+});
+
+test("a local key whose hash does not match the buffer is never cached", async () => {
+  const kunci = `lokal::sha256:${"0".repeat(64)}`;
+  await halamanPdf({ url_pdf: kunci, buffer: new Uint8Array(PDF_FIXTURES.duaKolom) });
+  await assert.rejects(halamanPdf({ url_pdf: kunci }), /tidak ada di cache/);
+});

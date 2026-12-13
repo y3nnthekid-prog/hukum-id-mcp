@@ -20,6 +20,17 @@ dan penutupan gate keamanan gabungan.
   `docs/launch-readiness.md` ditutup dengan uji yang merah bila pengawasnya dilepas.
 - Dependensi rentan ditambal dan Docker build CI diperbaiki.
 
+### Diperbaiki
+
+- **KHES yang diimpor tidak bisa dicari lagi.** Sejak 18 Oktober 2026 teks PDF dari buffer tidak
+  pernah disimpan ke cache, padahal naskah impor lokal (`lokal::sha256:...`) hanya bisa dibaca
+  ulang dari cache itu, sehingga `cari_pasal_khes` gagal dengan "Skema lokal: tidak diizinkan".
+  Buffer yang sidik SHA-256-nya cocok dengan kuncinya kini disimpan, entri lokal tidak
+  kedaluwarsa, dan cache yang hilang dilaporkan dengan petunjuk impor ulang.
+- Uji asap `teks_peraturan` mencari "Pasal 46", bukan "Pasal 1": judul Pasal 1 pada PDF UU 27/2022
+  terbaca OCR sebagai "Pasal I", dan uji lama lulus hanya karena pencocokan sebelum 0.8.2 ikut
+  mengenai "Pasal 10".
+
 ### Ditambahkan
 
 - Garis dasar evaluasi luring tanpa AI yang boleh dikutip: `docs/eval-publik.md`.

@@ -114,9 +114,19 @@ function withExtractionHealth(document) {
 
 /** Ambil seluruh halaman sebagai teks, dari cache bila ada. */
 export async function halamanPdf({ url_pdf, buffer, referer, lewati_cache = false, asal = null }) {
-  const policy = JSON.stringify({ limits: PDF_LIMITS, resources: WORKER_RESOURCE_LIMITS });
+  // Pengawas memori eksternal hanya bisa menolak; ekstraksi yang lolos menghasilkan teks yang
+  // sama persis. Batasnya tidak ikut kunci cache, supaya teks naskah lokal (KHES) yang hanya
+  // tersimpan di cache tidak hilang saat batas itu disetel ulang.
+  const { maxExternalMb: _pengawas, ...batasHasil } = PDF_LIMITS;
+  const policy = JSON.stringify({ limits: batasHasil, resources: WORKER_RESOURCE_LIMITS });
   const kunci = "pdf-teks::" + PDF_EXTRACTION_PROFILE + "::" + policy + "::" + (url_pdf || "buffer");
   // Buffer tidak dapat dibuktikan berasal dari URL ini; jangan baca/tulis cache URL-nya.
+  // Kecuali kunci berbasis isi (`lokal::sha256:<hex>`, dipakai naskah impor seperti KHES):
+  // sidiknya dicocokkan dengan buffer, jadi isinya terbukti sama dan boleh disimpan.
+  const kunciIsi = /^lokal::sha256:([0-9a-f]{64})$/.exec(url_pdf || "");
+  const bufferTerbukti = Boolean(
+    buffer && kunciIsi && createHash("sha256").update(buffer).digest("hex") === kunciIsi[1]
+  );
   if (url_pdf && !buffer && !lewati_cache) {
     const tersimpan = await ambilJson(kunci, umurSimpan(url_pdf));
     if (tersimpan?.halaman?.length) {
@@ -126,6 +136,9 @@ export async function halamanPdf({ url_pdf, buffer, referer, lewati_cache = fals
     }
   }
 
+  if (kunciIsi && !buffer) {
+    throw new Error("Teks naskah lokal ini tidak ada di cache. Impor ulang berkasnya (mis. impor_khes dengan path_pdf).");
+  }
   // `asal` membawa waktu ambil untuk buffer yang sudah diunduh pemanggil (mis. fatwa dari Drive).
   const unduhan = buffer ? asal : await getBufferBersumber(url_pdf, { referer, timeout: 120000, maxBytes: PDF_LIMITS.maxBytes });
   const data = new Uint8Array(buffer || unduhan.buffer);
@@ -133,7 +146,7 @@ export async function halamanPdf({ url_pdf, buffer, referer, lewati_cache = fals
 
   const diambil_pada = unduhan?.diambil_pada || new Date().toISOString();
   const hasil = withExtractionHealth({ ...extracted, diambil_pada, extraction_profile: PDF_EXTRACTION_PROFILE });
-  if (url_pdf && !buffer) await simpanJson(kunci, hasil);
+  if (url_pdf && (!buffer || bufferTerbukti)) await simpanJson(kunci, hasil);
   return { ...hasil, dari_cache: Boolean(unduhan?.dari_cache) };
 }
 
