@@ -6,6 +6,15 @@ alat ini dalam tulisannya demi reproduktibilitas.
 
 ## Belum dirilis
 
+### Diperbaiki
+
+- **Galat worker PDF yang sesekali membuat CI merah.** Blok `finally` di `pdf-worker.js` memanggil
+  `PDFDocumentProxy.destroy()`, yang tidak ada di pdfjs 6. Worker selalu melempar TypeError
+  sesudah hasil terkirim; biasanya hasil tiba lebih dulu, tetapi sesekali galatnya yang menang
+  dan ekstraksi dilaporkan `PDF_RESOURCE_LIMIT`. Kini memakai `loadingTask.destroy()`. Penyebabnya
+  terlacak berkat galat asli yang kini disertakan sebagai `cause`.
+- Uji asap mencatat HTTP 429 (pembatasan laju untuk IP runner bersama) sebagai diblokir.
+
 ## [0.9.0] - 2026-12-13
 
 Rilis pertama sejak 0.8.1 yang diberi tag. Menggabungkan ruang riset v2, jalur Tanya publik,
