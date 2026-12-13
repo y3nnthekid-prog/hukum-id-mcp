@@ -15,19 +15,19 @@ dalam untuk enam rumpun fakultas syariah dan hukum:
 6. Perbandingan Madzhab
 
 Rencana lengkap yang sudah disetujui pemilik:
-`C:\Users\yennthekid\.claude\plans\sebelum-lebih-jauh-coba-precious-cloud.md`. Baca seluruhnya
+`<rencana-lokal>\sebelum-lebih-jauh-coba-precious-cloud.md`. Baca seluruhnya
 dulu, juga `docs/decisions/003-ruang-riset-enam-rumpun.md` dan `eval/README.md` di repo mesin.
 
 ## Repo dan keadaan terakhir (16 Okt 2026)
 
-**Mesin: `C:\Users\yennthekid\Documents\ClaudeCode\hukum-id-mcp`.**
+**Mesin: `<ruang-kerja>\hukum-id-mcp`.**
 
 - Cabang `riset/fase-0`, HEAD `ace1f0c`.
 - Belum di-push dan belum di-deploy. `main` masih 0.8.1.
 - `npm test` lulus 91 uji. `npm run lint` dan `npx tsc --noEmit` bersih.
 - Repo ini juga disunting dari sesi Codex: selalu `git status` dulu.
 
-**Web: `C:\Users\yennthekid\Documents\ClaudeCode\pasla`.**
+**Web: `<ruang-kerja>\pasla`.**
 
 - Next.js 16 ekspor statis di Cloudflare Pages.
 - Cabang `web-2` (`da6be10`) adalah desain Web Visuals 2.0, masih pratinjau.
@@ -168,7 +168,7 @@ dulu, juga `docs/decisions/003-ruang-riset-enam-rumpun.md` dan `eval/README.md` 
 - **PDF UU 6/2023 gagal diunduh** ("Comma"). Belum diselidiki.
 - **Kuota AI platform di VPS tidak aktif** (kuncinya hanya komentar di `/etc/pasla-api.env`),
   sedangkan teks situs masih menyebut "kuota gratis bila tersedia". Selaraskan di fase web.
-- **SSH VPS:** `ssh -i ~/.ssh/id_ed25519 root@116.212.73.189`, layanan `pasla-api`,
+- **SSH VPS:** `ssh -i ~/.ssh/id_ed25519 root@<alamat-vps>`, layanan `pasla-api`,
   `MemoryMax 450M`.
 
 ## Tindakan yang hanya bisa dilakukan pemilik

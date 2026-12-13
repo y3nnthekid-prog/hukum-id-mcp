@@ -8,7 +8,7 @@ Paket uji telah selesai diperiksa. Jangan mengulang panggilan berbayar hanya kar
 - 23 reservasi baru: 22 completed dan satu uncertain. Seed 58.508 microUSD, reservasi baru 228.981, total 287.489; sisa 712.511 dari plafon 1.000.000. Ledger dibaca lagi pada 19 Oktober 2026 12:36 Asia/Bangkok dan tidak berubah. Jangan reset/refund reservasi uncertain atau meneruskan laporan lewat salinan untuk melewati kuota.
 - Mesin aktif 8f277ac (v2 preview). Web e86ddf7/deployment ec4e3925 memuat keterangan batas 60 kandidat; commit dokumentasi web c8cdd1e. Produksi tidak diubah.
 
-Artefak lengkap: `C:/Users/yennthekid/Documents/Codex/2026-10-16/ak/outputs/pasla-azure-six-fields-2026-10-19/`. README menautkan enam catatan, audit Elicit, biaya, ledger, metrik rencana, manifest dan bukti live. Catatan ringkas di repo web: `docs/azure-six-fields-2026-10-19.md`.
+Artefak lengkap: `<artefak-tugas>/pasla-azure-six-fields-2026-10-19/`. README menautkan enam catatan, audit Elicit, biaya, ledger, metrik rencana, manifest dan bukti live. Catatan ringkas di repo web: `docs/azure-six-fields-2026-10-19.md`.
 
 Temuan yang belum selesai: cakupan sumber primer, batas 60 kandidat pertama yang bisa menyisihkan hasil kueri berikutnya, ketepatan fakta rencana (satu ulangan salah menguraikan KHES), kecukupan bukti per fokus, ID potongan internal dalam prosa, sisa token laporan dan histori. Ekstraksi, kolaborasi serta otomasi penuh tetap backlog sesuai ruang lingkup. Keberhasilan teknis tidak merupakan penilaian ahli mutu hukum.
 
