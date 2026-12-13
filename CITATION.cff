@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Bila memakai perangkat ini dalam penelitian, sitasi versi yang Anda pakai. If you use this software in research, please cite the version you used."
+title: "HukumID Research Platform (hukum-id-mcp)"
+abstract: "Platform riset evidence-first untuk hukum Indonesia dan hukum ekonomi syariah: peraturan, putusan MA/MK, PERMA/SEMA, fatwa DSN-MUI, KHES, dalil, dan kitab turats lewat Web, REST API, dan MCP."
+type: software
+authors:
+  - alias: "y3nnthekid-prog"
+version: "0.9.0"
+date-released: "2026-12-13"
+license: MIT
+repository-code: "https://github.com/y3nnthekid-prog/hukum-id-mcp"
+keywords:
+  - indonesian-law
+  - hukum-ekonomi-syariah
+  - islamic-economic-law
+  - legal-research
+  - model-context-protocol

@@ -12,7 +12,7 @@
   "cases": [
     {
       "id": "hukum-mendalam",
-      "artifactPath": "C:/Users/yennthekid/Documents/Codex/2026-10-16/ak/outputs/pasla-material-2026-10-20/case-reviews/hukum-mendalam.reviewed.json",
+      "artifactPath": "<artefak-tugas>/pasla-material-2026-10-20/case-reviews/hukum-mendalam.reviewed.json",
       "artifactSha256": "6ebabbc83e96d88d44086650ba19dfcccc11042643cfaf6c458a04923b25f0f2",
       "result": "no_remaining_issues",
       "closedIssueIds": [],
@@ -42,7 +42,7 @@
     },
     {
       "id": "hes-langsung",
-      "artifactPath": "C:/Users/yennthekid/Documents/Codex/2026-10-16/ak/outputs/pasla-material-2026-10-20/case-reviews/hes-langsung.reviewed.json",
+      "artifactPath": "<artefak-tugas>/pasla-material-2026-10-20/case-reviews/hes-langsung.reviewed.json",
       "artifactSha256": "eea0a093b83403f6b5977fbc69735fa4627aed97fac577d66fe9baf8c364dec1",
       "result": "no_remaining_issues",
       "closedIssueIds": [
@@ -74,7 +74,7 @@
     },
     {
       "id": "hes-mendalam",
-      "artifactPath": "C:/Users/yennthekid/Documents/Codex/2026-10-16/ak/outputs/pasla-material-2026-10-20/case-reviews/hes-mendalam.reviewed.json",
+      "artifactPath": "<artefak-tugas>/pasla-material-2026-10-20/case-reviews/hes-mendalam.reviewed.json",
       "artifactSha256": "ff23d7e7d46ca5eb068a45ebd16ff506b7e762fe32896b141792daa7096937e1",
       "result": "no_remaining_issues",
       "closedIssueIds": [

@@ -38,11 +38,34 @@ function call(method, params) {
 
 let lulus = 0;
 let gagal = 0;
+let diblokir = 0;
+
+// Sumber yang memasang tantangan Cloudflare atau menolak IP pusat data (403) bukan
+// parser yang rusak. Runner GitHub ada di pusat data luar negeri, jadi beberapa
+// lembaga menolaknya setiap kali. Penolakan itu dicatat terpisah sebagai DIBLOKIR
+// agar canary tetap bermakna: FAIL hanya untuk kerusakan yang perlu diperbaiki.
+// Pola ini hanya mencocokkan pesan penolakan eksplisit dari src/http.js.
+// HUKUM_SMOKE_KETAT=1 memperlakukan blokir sebagai gagal (untuk jalan dari jaringan
+// Indonesia, tempat sumber seharusnya terjangkau).
+const POLA_BLOKIR = /memasang tantangan Cloudflare|sedang membatasi akses otomatis|HTTP 403 dari/;
+const KETAT = process.env.HUKUM_SMOKE_KETAT === "1";
+const hostDiblokir = new Set();
+let blokirTerakhir = null;
 
 const ok = (label, cond, extra = "") => {
+  const blok = !cond && blokirTerakhir && !KETAT;
   if (cond) lulus++;
+  else if (blok) diblokir++;
   else gagal++;
-  console.log(`${cond ? "PASS" : "FAIL"}  ${label}${extra ? "  — " + extra : ""}`);
+  const tanda = cond ? "PASS" : blok ? "BLOK" : "FAIL";
+  console.log(`${tanda}  ${label}${extra ? "  — " + extra : ""}${blok ? `  [diblokir: ${blokirTerakhir}]` : ""}`);
+};
+
+// Pemeriksaan yang bergantung pada hasil pemeriksaan sebelumnya. Bila sumber
+// induknya diblokir, pemeriksaan ini ikut tercatat diblokir, bukan gagal.
+const lewati = (label, host, alasan) => {
+  if (hostDiblokir.has(host)) blokirTerakhir = host;
+  ok(label, false, alasan);
 };
 
 await call("initialize", {
@@ -56,8 +79,20 @@ const tools = (await call("tools/list", {})).result.tools;
 ok("tools/list", tools.length === 32, tools.map((t) => t.name).join(", "));
 
 async function tool(name, args) {
+  // Penanda blokir berlaku untuk semua pemeriksaan atas hasil panggilan ini, dan hanya itu.
+  blokirTerakhir = null;
   const r = await call("tools/call", { name, arguments: args });
   const teks = r.result?.content?.[0]?.text || "";
+  const m = teks.match(POLA_BLOKIR);
+  if (m) {
+    // Host diambil dari kalimat penolakannya sendiri, bukan domain pertama di teks.
+    const host =
+      teks.match(/([a-z0-9.-]+\.[a-z]{2,}) (?:memasang tantangan|sedang membatasi)/i)?.[1] ||
+      teks.match(/HTTP 403 dari ([a-z0-9.-]+\.[a-z]{2,})/i)?.[1] ||
+      "sumber";
+    hostDiblokir.add(host);
+    blokirTerakhir = host;
+  }
   if (r.result?.isError) return { error: teks };
   try {
     return JSON.parse(teks);
@@ -70,14 +105,19 @@ const cari = await tool("cari_peraturan", { keywords: "pelindungan data pribadi"
 ok("cari_peraturan", cari.hasil?.length === 3, cari.hasil?.[0]?.judul || cari.error);
 
 const uu = cari.hasil?.find((h) => h.jenis === "UU") || cari.hasil?.[0];
-const detail = await tool("detail_peraturan", { ref: uu.id });
-ok("detail_peraturan", Boolean(detail.status && detail.judul), `${detail.judul} — status ${detail.status}`);
+let detail = {};
+if (uu) {
+  detail = await tool("detail_peraturan", { ref: uu.id });
+  ok("detail_peraturan", Boolean(detail.status && detail.judul), `${detail.judul} — status ${detail.status}`);
+} else lewati("detail_peraturan", "peraturan.bpk.go.id", "tidak ada peraturan untuk diuji");
 
 const pdf = detail.berkas?.find((b) => b.kategori === "Peraturan");
 if (pdf) {
-  const teks = await tool("teks_peraturan", { url_pdf: pdf.url, cari: "Pasal 1", maks_karakter: 1200 });
+  // Bukan "Pasal 1": pada PDF UU 27/2022 judul itu terbaca OCR sebagai "Pasal I". Sebelum 0.8.2
+  // uji ini lulus hanya karena "Pasal 1" ikut mencocokkan "Pasal 10" dan seterusnya.
+  const teks = await tool("teks_peraturan", { url_pdf: pdf.url, cari: "Pasal 46", maks_karakter: 1200 });
   ok("teks_peraturan", (teks.isi?.length || 0) > 0, `${teks.total_halaman} hlm, halaman ${teks.halaman_dikembalikan}`);
-} else ok("teks_peraturan", false, "tidak ada PDF peraturan");
+} else lewati("teks_peraturan", "peraturan.bpk.go.id", "tidak ada PDF peraturan");
 
 const mk = await tool("cari_putusan_mk", { query: "data pribadi", jenis: "PUU", limit: 2 });
 ok("cari_putusan_mk", mk.hasil?.length > 0, mk.hasil?.[0]?.nomor_perkara || mk.error);
@@ -91,7 +131,7 @@ ok("telusuri_putusan_ma", ma.hasil?.length > 0, ma.hasil?.[0]?.judul || ma.error
 if (ma.hasil?.[0]) {
   const dp = await tool("detail_putusan_ma", { ref: ma.hasil[0].url });
   ok("detail_putusan_ma", Boolean(dp.nomor), `${dp.nomor} — ${dp.metadata?.["Lembaga Peradilan"] || ""}`);
-} else ok("detail_putusan_ma", false, "tidak ada putusan untuk diuji");
+} else lewati("detail_putusan_ma", "putusan3.mahkamahagung.go.id", "tidak ada putusan untuk diuji");
 
 const lit = await tool("cari_literatur_hukum", { query: "indonesian constitutional court judicial review", limit: 2 });
 ok("cari_literatur_hukum", lit.hasil?.length > 0, lit.hasil?.[0]?.judul || lit.error);
@@ -102,7 +142,7 @@ ok("cari_fatwa_dsn", fatwa.hasil?.length > 0, `${fatwa.total_fatwa_terindeks} fa
 if (fatwa.hasil?.[0]) {
   const isi = await tool("teks_fatwa_dsn", { rujukan: fatwa.hasil[0].nomor, cari: "Menetapkan", maks_karakter: 1200 });
   ok("teks_fatwa_dsn", (isi.isi?.length || 0) > 0, isi.error || `${isi.total_halaman} hlm, halaman ${isi.halaman_dikembalikan}`);
-} else ok("teks_fatwa_dsn", false, "tidak ada fatwa untuk diuji");
+} else lewati("teks_fatwa_dsn", "dsnmui.or.id", "tidak ada fatwa untuk diuji");
 
 const ayat = await tool("ambil_ayat", { surah: 2, ayat: 282 });
 ok("ambil_ayat", Boolean(ayat.arab && ayat.terjemah), `${ayat.rujukan} — ${(ayat.terjemah || "").slice(0, 45)}`);
@@ -148,15 +188,20 @@ ok(
   dicabut.peringatan?.[0]?.slice(0, 70)
 );
 
-const dalam = await tool("cari_dalam_pdf", {
-  url_pdf: pp.peraturan.url_pdf,
-  kata_kunci: "Pasal 46",
-  maks_temuan: 3,
-});
-ok("cari_dalam_pdf", dalam.jumlah_temuan > 0, `${dalam.jumlah_temuan} temuan di ${dalam.total_halaman} hlm`);
+if (pp.peraturan?.url_pdf) {
+  const dalam = await tool("cari_dalam_pdf", {
+    url_pdf: pp.peraturan.url_pdf,
+    kata_kunci: "Pasal 46",
+    maks_temuan: 3,
+  });
+  ok("cari_dalam_pdf", dalam.jumlah_temuan > 0, `${dalam.jumlah_temuan} temuan di ${dalam.total_halaman} hlm`);
 
-const kosong = await tool("cari_dalam_pdf", { url_pdf: pp.peraturan.url_pdf, kata_kunci: "Pasal 9999" });
-ok("cari_dalam_pdf melaporkan nihil dengan jujur", kosong.jumlah_temuan === 0, "jumlah_temuan = 0");
+  const kosong = await tool("cari_dalam_pdf", { url_pdf: pp.peraturan.url_pdf, kata_kunci: "Pasal 9999" });
+  ok("cari_dalam_pdf melaporkan nihil dengan jujur", kosong.jumlah_temuan === 0, "jumlah_temuan = 0");
+} else {
+  lewati("cari_dalam_pdf", "peraturan.bpk.go.id", "periksa_pasal tidak memberi URL PDF");
+  lewati("cari_dalam_pdf melaporkan nihil dengan jujur", "peraturan.bpk.go.id", "periksa_pasal tidak memberi URL PDF");
+}
 
 const t1 = Date.now();
 const ulang = await tool("periksa_pasal", { peraturan: "UU 27/2022", pasal: "Pasal 46" });
@@ -439,7 +484,24 @@ if (khesStatus.tersedia) {
 
 p.kill();
 
-console.log(`\n${lulus} lulus, ${gagal} gagal dari ${lulus + gagal} pemeriksaan terhadap sumber sungguhan.`);
+const total = lulus + gagal + diblokir;
+console.log(
+  `\n${lulus} lulus, ${gagal} gagal, ${diblokir} diblokir dari ${total} pemeriksaan terhadap sumber sungguhan.`
+);
+if (hostDiblokir.size) console.log(`Sumber yang menolak klien otomatis dari jaringan ini: ${[...hostDiblokir].join(", ")}.`);
+
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const { appendFileSync } = await import("node:fs");
+  appendFileSync(
+    process.env.GITHUB_STEP_SUMMARY,
+    `### Uji asap sumber resmi\n\n| Lulus | Gagal | Diblokir |\n|---|---|---|\n| ${lulus} | ${gagal} | ${diblokir} |\n\n` +
+      (hostDiblokir.size
+        ? `Diblokir dari runner ini (tantangan Cloudflare atau 403 untuk IP pusat data): ${[...hostDiblokir].join(", ")}. ` +
+          `Ini bukan kerusakan parser; jalankan ulang dari jaringan Indonesia dengan \`HUKUM_SMOKE_KETAT=1\`.\n`
+        : "")
+  );
+}
+
 if (gagal > 0) {
   console.log(
     "Bedakan dulu penyebabnya: sumber yang sedang membatasi atau tumbang akan pulih sendiri, " +
@@ -447,4 +509,6 @@ if (gagal > 0) {
       "Jalankan tool periksa_kesehatan_sumber untuk memisahkan keduanya."
   );
   process.exitCode = 1;
+} else if (diblokir > 0) {
+  console.log("::warning::Sebagian sumber menolak klien otomatis dari jaringan ini. Tidak ada parser yang rusak.");
 }

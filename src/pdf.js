@@ -15,8 +15,14 @@ import { createHash } from "node:crypto";
 const PDF_PROFILE = JSON.parse(readFileSync(new URL("../pdf-profile.json", import.meta.url), "utf8"));
 export const PDF_EXTRACTION_PROFILE = createHash("sha256").update(JSON.stringify(PDF_PROFILE)).digest("hex");
 
-export const PDF_LIMITS = { maxBytes: 16 * 1024 * 1024, maxPages: 600, maxChars: 4_000_000, maxPageChars: 150_000, maxPageItems: 100_000, timeoutMs: 45_000 };
+export const PDF_LIMITS = { maxBytes: 16 * 1024 * 1024, maxPages: 600, maxChars: 4_000_000, maxPageChars: 150_000, maxPageItems: 100_000, timeoutMs: 45_000, maxExternalMb: 96 };
 const WORKER_RESOURCE_LIMITS = { maxOldGenerationSizeMb: 96, stackSizeMb: 4 };
+// resourceLimits hanya membatasi heap V8. Hasil dekompresi stream PDF disimpan di
+// ArrayBuffer (memori eksternal), sehingga PDF 0,5 MB berisi stream FlateDecode rasio
+// 1:1000 pernah membengkakkan proses ke 1,1 GB. Heap statistics worker tetap bisa
+// dibaca saat worker sibuk, jadi memori eksternalnya diawasi dan worker dihentikan
+// begitu melewati batas.
+const WATCHDOG_MS = 25;
 
 export function extractPdfIsolated(data, limits = PDF_LIMITS, workerUrl = new URL("./pdf-worker.js", import.meta.url)) {
   if (data.byteLength > limits.maxBytes) return Promise.reject(new Error("PDF_BYTE_LIMIT"));
@@ -25,13 +31,25 @@ export function extractPdfIsolated(data, limits = PDF_LIMITS, workerUrl = new UR
     let settled = false;
     const finish = (error, result) => {
       if (settled) return;
-      settled = true; clearTimeout(timer);
+      settled = true; clearTimeout(timer); clearInterval(watchdog);
       void worker.terminate().catch(() => undefined);
       if (error) reject(error); else resolve(result);
     };
     const timer = setTimeout(() => finish(new Error("PDF_DEADLINE")), limits.timeoutMs);
+    const maxExternal = (limits.maxExternalMb ?? PDF_LIMITS.maxExternalMb) * 1024 * 1024;
+    let probing = false;
+    const watchdog = setInterval(() => {
+      if (probing || settled) return;
+      probing = true;
+      worker.getHeapStatistics()
+        .then(stats => { if (stats.external_memory > maxExternal) finish(new Error("PDF_MEMORY_LIMIT")); })
+        .catch(() => undefined)
+        .finally(() => { probing = false; });
+    }, WATCHDOG_MS);
+    watchdog.unref();
     worker.once("message", result => finish(result.error ? new Error(result.error) : null, result));
-    worker.once("error", () => finish(new Error("PDF_RESOURCE_LIMIT")));
+    // Galat asli disimpan sebagai cause: CI sesekali mendapat galat worker yang penyebabnya belum terlacak.
+    worker.once("error", (cause) => finish(new Error("PDF_RESOURCE_LIMIT", { cause })));
     worker.once("exit", () => finish(new Error("PDF_WORKER_EXIT")));
   });
 }
@@ -97,9 +115,19 @@ function withExtractionHealth(document) {
 
 /** Ambil seluruh halaman sebagai teks, dari cache bila ada. */
 export async function halamanPdf({ url_pdf, buffer, referer, lewati_cache = false, asal = null }) {
-  const policy = JSON.stringify({ limits: PDF_LIMITS, resources: WORKER_RESOURCE_LIMITS });
+  // Pengawas memori eksternal hanya bisa menolak; ekstraksi yang lolos menghasilkan teks yang
+  // sama persis. Batasnya tidak ikut kunci cache, supaya teks naskah lokal (KHES) yang hanya
+  // tersimpan di cache tidak hilang saat batas itu disetel ulang.
+  const { maxExternalMb: _pengawas, ...batasHasil } = PDF_LIMITS;
+  const policy = JSON.stringify({ limits: batasHasil, resources: WORKER_RESOURCE_LIMITS });
   const kunci = "pdf-teks::" + PDF_EXTRACTION_PROFILE + "::" + policy + "::" + (url_pdf || "buffer");
   // Buffer tidak dapat dibuktikan berasal dari URL ini; jangan baca/tulis cache URL-nya.
+  // Kecuali kunci berbasis isi (`lokal::sha256:<hex>`, dipakai naskah impor seperti KHES):
+  // sidiknya dicocokkan dengan buffer, jadi isinya terbukti sama dan boleh disimpan.
+  const kunciIsi = /^lokal::sha256:([0-9a-f]{64})$/.exec(url_pdf || "");
+  const bufferTerbukti = Boolean(
+    buffer && kunciIsi && createHash("sha256").update(buffer).digest("hex") === kunciIsi[1]
+  );
   if (url_pdf && !buffer && !lewati_cache) {
     const tersimpan = await ambilJson(kunci, umurSimpan(url_pdf));
     if (tersimpan?.halaman?.length) {
@@ -109,6 +137,9 @@ export async function halamanPdf({ url_pdf, buffer, referer, lewati_cache = fals
     }
   }
 
+  if (kunciIsi && !buffer) {
+    throw new Error("Teks naskah lokal ini tidak ada di cache. Impor ulang berkasnya (mis. impor_khes dengan path_pdf).");
+  }
   // `asal` membawa waktu ambil untuk buffer yang sudah diunduh pemanggil (mis. fatwa dari Drive).
   const unduhan = buffer ? asal : await getBufferBersumber(url_pdf, { referer, timeout: 120000, maxBytes: PDF_LIMITS.maxBytes });
   const data = new Uint8Array(buffer || unduhan.buffer);
@@ -116,7 +147,7 @@ export async function halamanPdf({ url_pdf, buffer, referer, lewati_cache = fals
 
   const diambil_pada = unduhan?.diambil_pada || new Date().toISOString();
   const hasil = withExtractionHealth({ ...extracted, diambil_pada, extraction_profile: PDF_EXTRACTION_PROFILE });
-  if (url_pdf && !buffer) await simpanJson(kunci, hasil);
+  if (url_pdf && (!buffer || bufferTerbukti)) await simpanJson(kunci, hasil);
   return { ...hasil, dari_cache: Boolean(unduhan?.dari_cache) };
 }
 

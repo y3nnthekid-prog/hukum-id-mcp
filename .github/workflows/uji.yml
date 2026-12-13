@@ -26,6 +26,11 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
 
+      # Runner GitHub berada di pusat data luar negeri. Sumber yang menolaknya
+      # (tantangan Cloudflare, 403 untuk IP pusat data) dicatat DIBLOKIR di ringkasan
+      # job dan tidak membuat workflow merah; hanya kerusakan parser yang gagal.
+      # Untuk menguji sumber yang diblokir, jalankan dari jaringan Indonesia:
+      #   HUKUM_SMOKE_KETAT=1 npm run smoke
       - name: Uji asap end-to-end
         run: npm run smoke
 

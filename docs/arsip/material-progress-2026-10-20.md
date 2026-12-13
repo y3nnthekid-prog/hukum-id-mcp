@@ -12,7 +12,7 @@ Regresi awal membuktikan angka, kewajiban dan kesimpulan baru sebelumnya lolos m
 
 ## Sumber dan hasil yang belum lulus
 
-Register berversi: `material-source-register-2026-10-20.json` (12 rekaman). Berkas asli, hasil ekstraksi, jalur penemuan publik dan 12 catatan kasus ada pada output tugas `pasla-material-2026-10-20/`. Unduh berhasil bukan bukti kelulusan rubrik.
+Register berversi: `../material-source-register-2026-10-20.json` (12 rekaman). Berkas asli, hasil ekstraksi, jalur penemuan publik dan 12 catatan kasus ada pada output tugas `pasla-material-2026-10-20/`. Unduh berhasil bukan bukti kelulusan rubrik.
 
 KHI: seluruh 52 gambar batang (PDF189–240) ditelaah dalam dua lintasan dengan konteks terpisah. Draf pendamping dan koreksi tersimpan; kerusakan karakter dan anomali sumber tetap terbuka, termasuk judul tercetak “Pasal16” antara115/117. Tidak diimpor; pemeriksaan1–229 dan batas buku tidak dilonggarkan. Jangan menandatangani draf ini sebagai transkripsi tuntas atau menormalkan isi dari ingatan.
 

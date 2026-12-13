@@ -15,7 +15,7 @@
   "cases": [
     {
       "id": "htn-langsung",
-      "file": "C:/Users/yennthekid/Documents/Codex/2026-10-16/ak/outputs/pasla-material-2026-10-20/case-reviews/htn-langsung.reviewed.json",
+      "file": "<artefak-tugas>/pasla-material-2026-10-20/case-reviews/htn-langsung.reviewed.json",
       "sha256": "a65f9c139f6f8fe561aa4c45ab53f7fe6077bb9cbc2d5b0be6c86e6f4e5d40f9",
       "decision": "material_pass_with_metadata_note",
       "checks": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "htn-mendalam",
-      "file": "C:/Users/yennthekid/Documents/Codex/2026-10-16/ak/outputs/pasla-material-2026-10-20/case-reviews/htn-mendalam.reviewed.json",
+      "file": "<artefak-tugas>/pasla-material-2026-10-20/case-reviews/htn-mendalam.reviewed.json",
       "sha256": "714eaaa679ca5c6df411df80c34a9272a3ccd23a0fb9a62b7ff5120a82c65a5c",
       "decision": "material_pass",
       "checks": [
@@ -96,7 +96,7 @@
     },
     {
       "id": "pidana-langsung",
-      "file": "C:/Users/yennthekid/Documents/Codex/2026-10-16/ak/outputs/pasla-material-2026-10-20/case-reviews/pidana-langsung.reviewed.json",
+      "file": "<artefak-tugas>/pasla-material-2026-10-20/case-reviews/pidana-langsung.reviewed.json",
       "sha256": "c96b208e15463343981c241bc936a0f298b34576e1eb760033c8b829995adc27",
       "decision": "material_pass",
       "checks": [
@@ -134,7 +134,7 @@
     },
     {
       "id": "pidana-mendalam",
-      "file": "C:/Users/yennthekid/Documents/Codex/2026-10-16/ak/outputs/pasla-material-2026-10-20/case-reviews/pidana-mendalam.reviewed.json",
+      "file": "<artefak-tugas>/pasla-material-2026-10-20/case-reviews/pidana-mendalam.reviewed.json",
       "sha256": "c23a7ea3cd20a505ee0c8464023027309360c125f44b28f98f30e6dae33119da",
       "decision": "material_pass",
       "checks": [

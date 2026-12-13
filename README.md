@@ -4,14 +4,30 @@ Platform evidence-first untuk riset hukum Indonesia dan Hukum Ekonomi Syariah (H
 Satu legal core melayani Web, REST API v1, MCP lokal `stdio`, dan remote MCP Streamable HTTP.
 Sistem menolak klaim tanpa evidence dan gagal tertutup ketika rujukan exact ambigu atau tidak ada.
 
-Versi 0.7 adalah kandidat pilot yang menutup gate lokal untuk exact lookup, kutipan AI, parser
-PDF sulit, kontrak empat kanal, beban 50 pengguna, dan Web Vitals. Label production-ready tetap
-menunggu validasi ahli, corpus golden-set, PDF bomb isolation, dan pembuktian staging Azure yang
-dirinci di [launch readiness](docs/launch-readiness.md).
+## Status dan bukti
+
+Versi 0.9.0 adalah **kandidat pilot, bukan production-ready.** Dari dua belas quality gate di
+[launch readiness](docs/launch-readiness.md), delapan punya bukti uji yang bisa diulang:
+exact lookup fail-closed, pembuangan klaim AI tanpa dukungan teks, parser PDF sulit, keamanan
+gabungan (SSRF, redirect, bom dekompresi PDF, traversal, prompt injection, akses horizontal),
+kontrak empat kanal, beban 50 pengguna, dan Web Vitals. Bukti tiap gate, termasuk cacat yang
+ditemukan selama pengujian, ada di [quality-gate-evidence.md](docs/quality-gate-evidence.md).
+
+Empat gate masih terbuka dan tidak bisa ditutup oleh kode saja: telaah ahli hukum nasional
+dan ahli HES atas golden-set, recall dan akurasi locator yang bergantung padanya, siklus
+hapus 24 jam, serta canary, rollback, dan alert di staging.
+
+Hasil evaluasi yang boleh dikutip ada di [eval-publik.md](docs/eval-publik.md). Garis dasar
+tanpa AI (13 Des 2026): 22 dari 22 butir jebakan (nomor palsu, pasal yang tidak ada, UU
+dicabut yang ditanyakan seolah berlaku, fatwa yang diklaim mengikat) ditolak atau dikoreksi.
+Set uji disusun dengan bantuan AI dan belum ditelaah ahli.
+
+Untuk menyitasi alat ini dalam tulisan ilmiah, pakai [CITATION.cff](CITATION.cff) dan sebutkan
+versinya.
 
 ## Jalankan lokal
 
-Butuh Node.js 22 atau lebih baru dan `curl` pada PATH.
+Butuh Node.js 24.18 atau lebih baru dan `curl` pada PATH.
 
 ```bash
 npm ci
@@ -91,7 +107,12 @@ Tool lama hanya dimuat bila `HUKUM_MCP_LEGACY=1` dan akan dihapus pada major ver
 
 ## Pemasangan
 
-Butuh Node.js 22 ke atas dan `curl` pada PATH (Windows 10 ke atas sudah menyertakannya).
+Butuh Node.js 24.18 ke atas dan `curl` pada PATH (Windows 10 ke atas sudah menyertakannya).
+
+> Paket npm `hukum-id-mcp` masih versi 0.6.0. Sampai versi baru terbit di npm, perintah
+> `npx` di bawah memasang 0.6.0 (32 tool lama, tanpa perbaikan sesudah September 2026).
+> Untuk versi terbaru, klon repositori ini lalu jalankan `npm ci && npm run build` dan arahkan
+> klien MCP ke `node dist/mcp/stdio.js`.
 
 **Claude Code**
 
@@ -303,11 +324,19 @@ citation chain, verifies every citation in a draft, determines whether a rule wa
 a given date, and turns fatwa provisions into a compliance checklist. Every output carries
 explicit warnings where the underlying source is incomplete or unreliable.
 
+**Status.** Version 0.9.0 is a pilot candidate, not production-ready: eight of twelve
+quality gates have reproducible evidence (see `docs/launch-readiness.md` and
+`docs/quality-gate-evidence.md`); expert review of the golden set is still open. Published
+evaluation results and their limits are in `docs/eval-publik.md`. Cite the tool with
+`CITATION.cff` and state the version you used.
+
 **Install**
 
 ```bash
 claude mcp add hukum-id --scope user -- npx -y hukum-id-mcp
 ```
+
+The npm package is still at 0.6.0; build from this repository for the current version.
 
 **Please read the Etika Pemakaian (Ethics of Use) section above before deploying this at
 scale.** The tool retrieves from public-funded government sites one request at a time; a

@@ -3,7 +3,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY web/package.json ./web/package.json
 RUN npm ci --ignore-scripts
-COPY tsconfig.json ./
+COPY tsconfig.json pdf-profile.json ./
+COPY scripts/verifikasi-profil-pdf.mjs ./scripts/
 COPY src ./src
 RUN npm run build
 
@@ -17,6 +18,7 @@ RUN npm ci --omit=dev --ignore-scripts --workspaces=false \
     && mkdir -p /app/.cache \
     && chown -R node:node /app
 COPY --from=build --chown=node:node /app/dist ./dist
+COPY --chown=node:node pdf-profile.json ./
 USER node
 EXPOSE 3001
 CMD ["node", "--import", "@azure/monitor-opentelemetry/loader", "dist/api/bootstrap.js"]
