@@ -41,8 +41,9 @@ Cara membaca angka ini:
   yang dijawab seolah benar.
 - **Recall mendekati nol memang yang diharapkan tanpa AI.** Pertanyaan eval ditulis seperti
   pertanyaan mahasiswa ("bagaimana KUHP nasional mengatur lex mitior?") dan tidak menyebut
-  nomor rujukan. Tanpa AI, mesin hanya membuka rujukan yang disebut eksplisit dan tidak menebak
-  yang lain. Dua butir HES yang menyebut fatwa secara eksplisit terbuka. Angka ini adalah
+  nomor rujukan. Tanpa AI, mesin hanya membuka rujukan yang disebut eksplisit, ditambah fatwa
+  utama untuk nama akad yang dikenalnya, dan tidak menebak yang lain. Dua rujukan yang terbuka
+  berasal dari jalur akad itu (mudharabah pada hes-003, salam pada hes-020). Angka ini adalah
   lantai, bukan ukuran kemampuan menemukan sumber.
 - Status hanya dinilai pada rujukan yang berhasil dibuka, sehingga n-nya kecil.
 
