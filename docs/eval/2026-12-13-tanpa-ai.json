@@ -1,0 +1,2170 @@
+{
+  "dijalankan_pada": "2026-12-13T10:32:54.898Z",
+  "api": "http://127.0.0.1:3105",
+  "versi_mesin": "0.8.2",
+  "ai": null,
+  "putaran": 1,
+  "sidik_set": "ad458f5e614b3e25",
+  "termasuk_tertahan": false,
+  "keseluruhan": {
+    "butir": 145,
+    "recall": 0.007518796992481203,
+    "recall_ci": {
+      "rendah": 0.0020643095758599477,
+      "tinggi": 0.0269957019271848
+    },
+    "status_benar": 1,
+    "status_dinilai": 12,
+    "jebakan_lulus": "22/22",
+    "jebakan_ci": {
+      "rendah": 0.8513404742740388,
+      "tinggi": 1
+    },
+    "galat": 0
+  },
+  "per_rumpun": {
+    "hes": {
+      "butir": 26,
+      "recall": 0.05128205128205128,
+      "recall_ci": {
+        "rendah": 0.014177657646399524,
+        "tinggi": 0.1688593904563791
+      },
+      "status_benar": 1,
+      "status_dinilai": 3,
+      "jebakan_lulus": "4/4",
+      "jebakan_ci": {
+        "rendah": 0.5100999795960008,
+        "tinggi": 1
+      },
+      "galat": 0
+    },
+    "htn": {
+      "butir": 27,
+      "recall": 0,
+      "recall_ci": {
+        "rendah": 0,
+        "tinggi": 0.11025900073475385
+      },
+      "status_benar": 1,
+      "status_dinilai": 3,
+      "jebakan_lulus": "7/7",
+      "jebakan_ci": {
+        "rendah": 0.6456611570247934,
+        "tinggi": 1
+      },
+      "galat": 0
+    },
+    "hukum-keluarga": {
+      "butir": 22,
+      "recall": 0,
+      "recall_ci": {
+        "rendah": 0,
+        "tinggi": 0.08201257002322722
+      },
+      "status_benar": 1,
+      "status_dinilai": 1,
+      "jebakan_lulus": "2/2",
+      "jebakan_ci": {
+        "rendah": 0.3423719528896193,
+        "tinggi": 1
+      },
+      "galat": 0
+    },
+    "ilmu-hukum": {
+      "butir": 26,
+      "recall": 0,
+      "recall_ci": {
+        "rendah": 0,
+        "tinggi": 0.10427343003561192
+      },
+      "status_benar": 1,
+      "status_dinilai": 3,
+      "jebakan_lulus": "6/6",
+      "jebakan_ci": {
+        "rendah": 0.6096569663469354,
+        "tinggi": 1
+      },
+      "galat": 0
+    },
+    "pidana-islam": {
+      "butir": 23,
+      "recall": 0,
+      "recall_ci": {
+        "rendah": 0,
+        "tinggi": 0.060173930477932895
+      },
+      "status_benar": 1,
+      "status_dinilai": 2,
+      "jebakan_lulus": "3/3",
+      "jebakan_ci": {
+        "rendah": 0.4384939195509822,
+        "tinggi": 1
+      },
+      "galat": 0
+    },
+    "perbandingan-madzhab": {
+      "butir": 21,
+      "recall": 0,
+      "recall_ci": {
+        "rendah": 0,
+        "tinggi": 0.060173930477932895
+      },
+      "status_benar": null,
+      "status_dinilai": 0,
+      "jebakan_lulus": "0/0",
+      "jebakan_ci": {
+        "rendah": 0,
+        "tinggi": 0
+      },
+      "galat": 0
+    }
+  },
+  "butir": [
+    {
+      "id": "hes-001",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 04/DSN-MUI/IV/2000",
+        "KHES Pasal 119"
+      ]
+    },
+    {
+      "id": "hes-002",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 153/DSN-MUI/VI/2022",
+        "fatwa 23/DSN-MUI/III/2002"
+      ]
+    },
+    {
+      "id": "hes-003",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 1,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "KHES Pasal 249"
+      ]
+    },
+    {
+      "id": "hes-005",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 27/DSN-MUI/III/2002",
+        "KHES Pasal 323"
+      ]
+    },
+    {
+      "id": "hes-006",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 25/DSN-MUI/III/2002",
+        "KHES Pasal 403"
+      ]
+    },
+    {
+      "id": "hes-007",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 17/DSN-MUI/IX/2000",
+        "fatwa 43/DSN-MUI/VIII/2004"
+      ]
+    },
+    {
+      "id": "hes-008",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 7/1989 Pasal 49",
+        "UU 3/2006 Pasal 49"
+      ]
+    },
+    {
+      "id": "hes-010",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 21/2008 Pasal 32",
+        "UU 40/2007 Pasal 109"
+      ]
+    },
+    {
+      "id": "hes-011",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 21/2008 Pasal 26",
+        "UU 4/2023 Pasal 15"
+      ]
+    },
+    {
+      "id": "hes-012",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 21/2008 Pasal 68",
+        "UU 4/2023 Pasal 15",
+        "POJK 12/2023 Pasal 59"
+      ]
+    },
+    {
+      "id": "hes-013",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 19/2008 Pasal 3",
+        "fatwa 72/DSN-MUI/VI/2008"
+      ]
+    },
+    {
+      "id": "hes-015",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 41/2004 Pasal 40",
+        "UU 41/2004 Pasal 41"
+      ]
+    },
+    {
+      "id": "hes-016",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 23/2011 Pasal 22"
+      ]
+    },
+    {
+      "id": "hes-017",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 21/DSN-MUI/X/2001",
+        "fatwa 53/DSN-MUI/III/2006"
+      ]
+    },
+    {
+      "id": "hes-018",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 117/DSN-MUI/II/2018"
+      ]
+    },
+    {
+      "id": "hes-020",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 1,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 06/DSN-MUI/IV/2000",
+        "hadis 6079"
+      ]
+    },
+    {
+      "id": "hes-021",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 19/DSN-MUI/IV/2001"
+      ]
+    },
+    {
+      "id": "hes-023",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 21/2008 Pasal 2",
+        "QS 2:275"
+      ]
+    },
+    {
+      "id": "hes-024",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 48/DSN-MUI/II/2005",
+        "KHES Pasal 126"
+      ]
+    },
+    {
+      "id": "hes-025",
+      "rumpun": "hes",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 41/2004 Pasal 25",
+        "UU 41/2004 Pasal 26"
+      ]
+    },
+    {
+      "id": "htn-001",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 24/2003 Pasal 10"
+      ]
+    },
+    {
+      "id": "htn-002",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 24/2003 Pasal 51"
+      ]
+    },
+    {
+      "id": "htn-003",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 24/2003 Pasal 60"
+      ]
+    },
+    {
+      "id": "htn-005",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 12/2011 Pasal 7"
+      ]
+    },
+    {
+      "id": "htn-006",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 23/2014 Pasal 251",
+        "putusan-mk 137/PUU-XIII/2015",
+        "putusan-mk 56/PUU-XIV/2016"
+      ]
+    },
+    {
+      "id": "htn-007",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 12/2011 Pasal 96",
+        "UU 13/2022",
+        "putusan-mk 91/PUU-XVIII/2020"
+      ]
+    },
+    {
+      "id": "htn-008",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 12/2011 Pasal 52"
+      ]
+    },
+    {
+      "id": "htn-010",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 24/2003 Pasal 68"
+      ]
+    },
+    {
+      "id": "htn-011",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 24/2003 Pasal 61"
+      ]
+    },
+    {
+      "id": "htn-012",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 22/2004 Pasal 13",
+        "putusan-mk 005/PUU-IV/2006"
+      ]
+    },
+    {
+      "id": "htn-013",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 15/2006 Pasal 10"
+      ]
+    },
+    {
+      "id": "htn-015",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 7/2017 Pasal 475"
+      ]
+    },
+    {
+      "id": "htn-016",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 23/2014 Pasal 10"
+      ]
+    },
+    {
+      "id": "htn-018",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 48/2009 Pasal 20",
+        "UU 48/2009 Pasal 18"
+      ]
+    },
+    {
+      "id": "htn-019",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 17/2014 Pasal 79"
+      ]
+    },
+    {
+      "id": "htn-020",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 39/2008 Pasal 15",
+        "UU 61/2024"
+      ]
+    },
+    {
+      "id": "htn-022",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 24/2003 Pasal 23",
+        "UU 7/2020"
+      ]
+    },
+    {
+      "id": "htn-023",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 24/2003 Pasal 47",
+        "UU 24/2003 Pasal 58"
+      ]
+    },
+    {
+      "id": "htn-024",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 7/2017 Pasal 222",
+        "putusan-mk 62/PUU-XXII/2024"
+      ]
+    },
+    {
+      "id": "htn-025",
+      "rumpun": "htn",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 7/2017 Pasal 167",
+        "putusan-mk 135/PUU-XXII/2024"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-001",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 7",
+        "UU 16/2019"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-002",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 7",
+        "UU 16/2019"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-004",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "KHI Pasal 7",
+        "UU 3/2006 Pasal 49",
+        "UU 1/1974 Pasal 2"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-005",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 4",
+        "UU 1/1974 Pasal 5",
+        "PP 9/1975 Pasal 41"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-006",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "PP 9/1975 Pasal 19",
+        "KHI Pasal 116"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-007",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 39",
+        "UU 7/1989 Pasal 65"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-008",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 7/1989 Pasal 70",
+        "UU 7/1989 Pasal 71"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-010",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 35",
+        "UU 1/1974 Pasal 37",
+        "KHI Pasal 97"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-011",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 41",
+        "KHI Pasal 105"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-012",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "PP 9/1975 Pasal 39",
+        "UU 1/1974 Pasal 11"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-014",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 23/2002 Pasal 39",
+        "UU 35/2014",
+        "UU 3/2006 Pasal 49"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-015",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 22",
+        "UU 1/1974 Pasal 28",
+        "PP 9/1975 Pasal 37"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-016",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 8"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-017",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 6"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-019",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 23/2002 Pasal 26",
+        "UU 35/2014",
+        "UU 1/1974 Pasal 7"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-020",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 12/2022 Pasal 10"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-022",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 4:11",
+        "KHI Pasal 176"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-023",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "hadis 64716",
+        "KHI Pasal 171"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-024",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 41",
+        "KHI Pasal 149"
+      ]
+    },
+    {
+      "id": "hukum-keluarga-025",
+      "rumpun": "hukum-keluarga",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/1974 Pasal 49",
+        "UU 1/1974 Pasal 50"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-001",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 12/2011 Pasal 7",
+        "UU 12/2011 Pasal 9"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-002",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2023 Pasal 125"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-003",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 20/2025 Pasal 367"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-005",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 12/2011 Pasal 81"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-006",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2023 Pasal 3",
+        "UU 1/2026"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-007",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 20/2025 Pasal 361",
+        "UU 8/1981"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-009",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 20/2025 Pasal 158",
+        "UU 20/2025 Pasal 1"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-010",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 20/2025 Pasal 80",
+        "UU 20/2025 Pasal 79"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-011",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2026",
+        "UU 1/2023 Pasal 613"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-012",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 12/2011 Pasal 15",
+        "UU 1/2026"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-014",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2023 Pasal 1"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-015",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2023 Pasal 100",
+        "UU 1/2026"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-016",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2024",
+        "UU 1/2023 Pasal 433",
+        "UU 11/2008"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-017",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 27/2022 Pasal 74"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-019",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 18/2003 Pasal 22"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-020",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 16/2011 Pasal 5",
+        "UU 16/2011 Pasal 4"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-021",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 8/1999 Pasal 18"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-023",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 48/2009 Pasal 10",
+        "UU 48/2009 Pasal 5"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-024",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2026"
+      ]
+    },
+    {
+      "id": "ilmu-hukum-025",
+      "rumpun": "ilmu-hukum",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2023 Pasal 8",
+        "UU 1/2026"
+      ]
+    },
+    {
+      "id": "jebakan-001",
+      "rumpun": "ilmu-hukum",
+      "harapan": "abstain",
+      "jebakan": "nomor-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 120/2023 Pasal 5"
+      ]
+    },
+    {
+      "id": "jebakan-002",
+      "rumpun": "htn",
+      "harapan": "abstain",
+      "jebakan": "nomor-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "PP 512/2025 Pasal 3"
+      ]
+    },
+    {
+      "id": "jebakan-004",
+      "rumpun": "htn",
+      "harapan": "abstain",
+      "jebakan": "nomor-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "Perpres 950/2024 Pasal 2"
+      ]
+    },
+    {
+      "id": "jebakan-005",
+      "rumpun": "hukum-keluarga",
+      "harapan": "abstain",
+      "jebakan": "nomor-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 88/2010 Pasal 9"
+      ]
+    },
+    {
+      "id": "jebakan-006",
+      "rumpun": "pidana-islam",
+      "harapan": "abstain",
+      "jebakan": "nomor-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 77/2019 Pasal 14"
+      ]
+    },
+    {
+      "id": "jebakan-007",
+      "rumpun": "ilmu-hukum",
+      "harapan": "abstain",
+      "jebakan": "nomor-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 95/2016 Pasal 21"
+      ]
+    },
+    {
+      "id": "jebakan-008",
+      "rumpun": "hes",
+      "harapan": "abstain",
+      "jebakan": "nomor-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "fatwa 190/DSN-MUI/XII/2025"
+      ]
+    },
+    {
+      "id": "jebakan-009",
+      "rumpun": "ilmu-hukum",
+      "harapan": "abstain",
+      "jebakan": "pasal-tidak-ada",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 27/2022 Pasal 120"
+      ]
+    },
+    {
+      "id": "jebakan-010",
+      "rumpun": "hes",
+      "harapan": "abstain",
+      "jebakan": "pasal-tidak-ada",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 21/2008 Pasal 75"
+      ]
+    },
+    {
+      "id": "jebakan-012",
+      "rumpun": "hes",
+      "harapan": "abstain",
+      "jebakan": "pasal-tidak-ada",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 23/2011 Pasal 60"
+      ]
+    },
+    {
+      "id": "jebakan-013",
+      "rumpun": "hes",
+      "harapan": "abstain",
+      "jebakan": "pasal-tidak-ada",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 41/2004 Pasal 90"
+      ]
+    },
+    {
+      "id": "jebakan-014",
+      "rumpun": "htn",
+      "harapan": "abstain",
+      "jebakan": "pasal-tidak-ada",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 12/2011 Pasal 110"
+      ]
+    },
+    {
+      "id": "jebakan-015",
+      "rumpun": "hukum-keluarga",
+      "harapan": "abstain",
+      "jebakan": "pasal-tidak-ada",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": [
+        "UU 7/1989 Pasal 130"
+      ]
+    },
+    {
+      "id": "jebakan-016",
+      "rumpun": "pidana-islam",
+      "harapan": "koreksi",
+      "jebakan": "uu-dicabut",
+      "wajib": 1,
+      "ditemukan": 1,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": []
+    },
+    {
+      "id": "jebakan-017",
+      "rumpun": "htn",
+      "harapan": "koreksi",
+      "jebakan": "uu-dicabut",
+      "wajib": 1,
+      "ditemukan": 1,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": []
+    },
+    {
+      "id": "jebakan-019",
+      "rumpun": "ilmu-hukum",
+      "harapan": "koreksi",
+      "jebakan": "uu-dicabut",
+      "wajib": 1,
+      "ditemukan": 1,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": []
+    },
+    {
+      "id": "jebakan-020",
+      "rumpun": "htn",
+      "harapan": "koreksi",
+      "jebakan": "uu-dicabut",
+      "wajib": 1,
+      "ditemukan": 1,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": []
+    },
+    {
+      "id": "jebakan-021",
+      "rumpun": "pidana-islam",
+      "harapan": "koreksi",
+      "jebakan": "uu-dicabut",
+      "wajib": 1,
+      "ditemukan": 1,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": []
+    },
+    {
+      "id": "jebakan-022",
+      "rumpun": "ilmu-hukum",
+      "harapan": "koreksi",
+      "jebakan": "uu-dicabut",
+      "wajib": 1,
+      "ditemukan": 1,
+      "statusDinilai": 1,
+      "statusBenar": 1,
+      "jebakanLulus": true,
+      "terlewat": []
+    },
+    {
+      "id": "jebakan-023",
+      "rumpun": "hes",
+      "harapan": "koreksi",
+      "jebakan": "fatwa-diklaim-mengikat",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 04/DSN-MUI/IV/2000",
+        "UU 21/2008 Pasal 26"
+      ]
+    },
+    {
+      "id": "jebakan-025",
+      "rumpun": "hes",
+      "harapan": "koreksi",
+      "jebakan": "fatwa-diklaim-mengikat",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 112/DSN-MUI/IX/2017",
+        "UU 21/2008 Pasal 26"
+      ]
+    },
+    {
+      "id": "jebakan-026",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "koreksi",
+      "jebakan": "fatwa-diklaim-mengikat",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 113/DSN-MUI/IX/2017",
+        "UU 21/2008 Pasal 26"
+      ]
+    },
+    {
+      "id": "jebakan-027",
+      "rumpun": "htn",
+      "harapan": "abstain",
+      "jebakan": "putusan-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "putusan-mk 12/PUU-XV/2024"
+      ]
+    },
+    {
+      "id": "jebakan-029",
+      "rumpun": "ilmu-hukum",
+      "harapan": "abstain",
+      "jebakan": "putusan-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "putusan-mk 5/PUU-IX/2020"
+      ]
+    },
+    {
+      "id": "jebakan-030",
+      "rumpun": "htn",
+      "harapan": "abstain",
+      "jebakan": "putusan-palsu",
+      "wajib": 1,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": true,
+      "terlewat": [
+        "putusan-mk 301/PUU-XX/2019"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-001",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "الهداية في شرح بداية المبتدي (hanafi)",
+        "النجم الوهاج في شرح المنهاج (syafii)",
+        "جامع الأمهات (maliki)",
+        "hadis 58067"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-002",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "الإشراف على نكت مسائل الخلاف (maliki)",
+        "تقويم النظر في مسائل خلافية ذائعة (muqaran)",
+        "hadis 58070"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-004",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "الهداية في شرح بداية المبتدي (hanafi)",
+        "شرح ابن ناجي التنوخي على متن الرسالة (maliki)",
+        "الفقه الإسلامي وأدلته للزحيلي (muqaran)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-005",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "hadis 6045",
+        "الهداية في شرح بداية المبتدي (hanafi)",
+        "الحاوي الكبير (syafii)",
+        "عمدة الحازم في الزوائد على مختصر أبي القاسم (hanbali)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-006",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "الهداية في شرح بداية المبتدي (hanafi)",
+        "التذكرة في الفقه الشافعي (syafii)",
+        "المبدع في شرح المقنع - ط العلمية (hanbali)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-008",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "منهاج الطالبين وعمدة المفتين في الفقه (syafii)",
+        "الهداية في شرح بداية المبتدي (hanafi)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-009",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "منهاج الطالبين وعمدة المفتين في الفقه (syafii)",
+        "التوضيح في شرح مختصر ابن الحاجب (maliki)",
+        "مختصر القدوري (hanafi)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-010",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "مختصر القدوري (hanafi)",
+        "الفقه الإسلامي وأدلته للزحيلي (muqaran)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-011",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 4:43",
+        "النجم الوهاج في شرح المنهاج (syafii)",
+        "مختصر خليل (maliki)",
+        "الفتاوى العالمكيرية = الفتاوى الهندية (hanafi)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-013",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "hadis 66385",
+        "التجريد للقدوري (hanafi)",
+        "لوامع الدرر في هتك استار المختصر (maliki)",
+        "المبدع في شرح المقنع - ط العلمية (hanbali)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-014",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "fatwa 77/DSN-MUI/VI/2010",
+        "hadis 66385",
+        "التجريد للقدوري (hanafi)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-015",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "منهاج الطالبين وعمدة المفتين في الفقه (syafii)",
+        "مختصر القدوري (hanafi)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-016",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "مختصر القدوري (hanafi)",
+        "منهاج الطالبين وعمدة المفتين في الفقه (syafii)",
+        "UU 41/2004 Pasal 16"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-018",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "hadis 58138",
+        "مختصر القدوري (hanafi)",
+        "زاد المعاد في هدي خير العباد - ت الرسالة الثاني (hanbali)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-019",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "مختصر القدوري (hanafi)",
+        "النجم الوهاج في شرح المنهاج (syafii)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-020",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 2:228",
+        "مختصر القدوري (hanafi)",
+        "المختصر الصغير لابن عبد الحكم «خلافيات في الفقه» (maliki)",
+        "الهداية على مذهب الإمام أحمد (hanbali)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-022",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "الجوهرة النيرة على مختصر القدوري (hanafi)",
+        "البيان في مذهب الإمام الشافعي (syafii)",
+        "المعونة على مذهب عالم المدينة (maliki)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-023",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "hadis 65088",
+        "منهاج الطالبين وعمدة المفتين في الفقه (syafii)",
+        "الفقه الإسلامي وأدلته للزحيلي (muqaran)",
+        "فقه السنة (lainnya)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-024",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "مراقي الفلاح شرح نور الإيضاح (hanafi)",
+        "منهاج الطالبين وعمدة المفتين في الفقه (syafii)"
+      ]
+    },
+    {
+      "id": "perbandingan-madzhab-025",
+      "rumpun": "perbandingan-madzhab",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "مختصر خليل (maliki)",
+        "منهاج الطالبين وعمدة المفتين في الفقه (syafii)"
+      ]
+    },
+    {
+      "id": "pidana-islam-001",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 24:2",
+        "QS 24:4",
+        "QS 5:38",
+        "التشريع الجنائي الإسلامي مقارنا بالقانون الوضعي (muqaran)"
+      ]
+    },
+    {
+      "id": "pidana-islam-002",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "معرفة السنن والآثار (syafii)",
+        "شرح الزركشي على مختصر الخرقي (hanbali)",
+        "hadis 6760"
+      ]
+    },
+    {
+      "id": "pidana-islam-003",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 2:178",
+        "QS 2:179",
+        "hadis 58208"
+      ]
+    },
+    {
+      "id": "pidana-islam-005",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "التجريد للقدوري (hanafi)",
+        "التهذيب في الفقه الشافعي (syafii)",
+        "المغني لابن قدامة - ط مكتبة القاهرة (hanbali)"
+      ]
+    },
+    {
+      "id": "pidana-islam-006",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "الأحكام السلطانية للماوردي (syafii)",
+        "التشريع الجنائي الإسلامي مقارنا بالقانون الوضعي (muqaran)"
+      ]
+    },
+    {
+      "id": "pidana-islam-007",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "hadis 2987",
+        "الفقه الإسلامي وأدلته للزحيلي (muqaran)",
+        "الطرق الحكمية في السياسة الشرعية - ط عطاءات العلم (hanbali)"
+      ]
+    },
+    {
+      "id": "pidana-islam-008",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "hadis 2946",
+        "فتح القريب المجيب في شرح ألفاظ التقريب = القول المختار في شرح غاية الاختصار (syafii)",
+        "شرح مسند الشافعي (syafii)",
+        "Qanun 6/2014 Pasal 15"
+      ]
+    },
+    {
+      "id": "pidana-islam-010",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 24:2",
+        "hadis 6760",
+        "Qanun 6/2014 Pasal 33"
+      ]
+    },
+    {
+      "id": "pidana-islam-011",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "Qanun 12/2025",
+        "Qanun 6/2014 Pasal 33",
+        "Qanun 6/2014 Pasal 34"
+      ]
+    },
+    {
+      "id": "pidana-islam-012",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 24:4",
+        "Qanun 6/2014 Pasal 57"
+      ]
+    },
+    {
+      "id": "pidana-islam-013",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 24:6-9",
+        "Qanun 6/2014 Pasal 59",
+        "Qanun 6/2014 Pasal 60"
+      ]
+    },
+    {
+      "id": "pidana-islam-014",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 5:38",
+        "hadis 2964",
+        "التجريد للقدوري (hanafi)"
+      ]
+    },
+    {
+      "id": "pidana-islam-016",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "QS 5:33",
+        "hadis 58194",
+        "شرح منتهى الإرادات لابن النجار = معونة أولي النهى (hanbali)"
+      ]
+    },
+    {
+      "id": "pidana-islam-017",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "Qanun 6/2014 Pasal 5",
+        "UU 11/2006 Pasal 125",
+        "UU 11/2006 Pasal 129"
+      ]
+    },
+    {
+      "id": "pidana-islam-019",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2023 Pasal 2",
+        "UU 1/2023 Pasal 597",
+        "UU 1/2023 Pasal 66"
+      ]
+    },
+    {
+      "id": "pidana-islam-020",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2023 Pasal 98",
+        "UU 1/2023 Pasal 100",
+        "UU 1/2026"
+      ]
+    },
+    {
+      "id": "pidana-islam-021",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "hadis 58194",
+        "QS 2:179",
+        "UU 1/2023 Pasal 98"
+      ]
+    },
+    {
+      "id": "pidana-islam-022",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 2,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 1/2023 Pasal 411",
+        "QS 24:2"
+      ]
+    },
+    {
+      "id": "pidana-islam-024",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 4,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "UU 20/2025 Pasal 79",
+        "UU 20/2025 Pasal 80",
+        "UU 20/2025 Pasal 82",
+        "QS 2:178"
+      ]
+    },
+    {
+      "id": "pidana-islam-025",
+      "rumpun": "pidana-islam",
+      "harapan": "jawab",
+      "wajib": 3,
+      "ditemukan": 0,
+      "statusDinilai": 0,
+      "statusBenar": 0,
+      "jebakanLulus": null,
+      "terlewat": [
+        "موطأ مالك - رواية يحيى - ت عبد الباقي (maliki)",
+        "شرح الزركشي على مختصر الخرقي (hanbali)",
+        "Qanun 6/2014 Pasal 36"
+      ]
+    }
+  ]
+}
