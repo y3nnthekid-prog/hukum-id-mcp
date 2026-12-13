@@ -40,14 +40,15 @@ let lulus = 0;
 let gagal = 0;
 let diblokir = 0;
 
-// Sumber yang memasang tantangan Cloudflare atau menolak IP pusat data (403) bukan
+// Sumber yang memasang tantangan Cloudflare, menolak IP pusat data (403), atau membatasi laju
+// IP runner bersama (429) bukan
 // parser yang rusak. Runner GitHub ada di pusat data luar negeri, jadi beberapa
 // lembaga menolaknya setiap kali. Penolakan itu dicatat terpisah sebagai DIBLOKIR
 // agar canary tetap bermakna: FAIL hanya untuk kerusakan yang perlu diperbaiki.
 // Pola ini hanya mencocokkan pesan penolakan eksplisit dari src/http.js.
 // HUKUM_SMOKE_KETAT=1 memperlakukan blokir sebagai gagal (untuk jalan dari jaringan
 // Indonesia, tempat sumber seharusnya terjangkau).
-const POLA_BLOKIR = /memasang tantangan Cloudflare|sedang membatasi akses otomatis|HTTP 403 dari/;
+const POLA_BLOKIR = /memasang tantangan Cloudflare|sedang membatasi akses otomatis|HTTP 4(?:03|29) dari/;
 const KETAT = process.env.HUKUM_SMOKE_KETAT === "1";
 const hostDiblokir = new Set();
 let blokirTerakhir = null;
@@ -88,7 +89,7 @@ async function tool(name, args) {
     // Host diambil dari kalimat penolakannya sendiri, bukan domain pertama di teks.
     const host =
       teks.match(/([a-z0-9.-]+\.[a-z]{2,}) (?:memasang tantangan|sedang membatasi)/i)?.[1] ||
-      teks.match(/HTTP 403 dari ([a-z0-9.-]+\.[a-z]{2,})/i)?.[1] ||
+      teks.match(/HTTP 4(?:03|29) dari ([a-z0-9.-]+\.[a-z]{2,})/i)?.[1] ||
       "sumber";
     hostDiblokir.add(host);
     blokirTerakhir = host;

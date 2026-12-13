@@ -118,3 +118,23 @@ test("a local key whose hash does not match the buffer is never cached", async (
   await halamanPdf({ url_pdf: kunci, buffer: new Uint8Array(PDF_FIXTURES.duaKolom) });
   await assert.rejects(halamanPdf({ url_pdf: kunci }), /tidak ada di cache/);
 });
+
+test("the PDF worker exits cleanly after posting its result", async () => {
+  // Dulu blok finally memanggil PDFDocumentProxy.destroy() yang tidak ada di pdfjs 6. Worker
+  // melempar sesudah hasil terkirim, dan di CI galat itu sesekali tiba lebih dulu.
+  const { Worker } = await import("node:worker_threads");
+  const worker = new Worker(new URL("../src/pdf-worker.js", import.meta.url), {
+    workerData: {
+      data: new Uint8Array(PDF_FIXTURES.duaKolom),
+      maxPages: 600, maxChars: 4_000_000, maxPageChars: 150_000, maxPageItems: 100_000,
+      documentOptions: { isEvalSupported: false },
+    },
+  });
+  let galat: Error | null = null;
+  worker.on("error", (e: Error) => { galat = e; });
+  const pesan = new Promise((r) => worker.once("message", r));
+  const kode = await new Promise((r) => worker.once("exit", r));
+  assert.equal(((await pesan) as { total_halaman: number }).total_halaman, 1);
+  assert.equal(galat, null);
+  assert.equal(kode, 0);
+});

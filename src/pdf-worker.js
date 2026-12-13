@@ -2,9 +2,10 @@ import { parentPort, workerData } from "node:worker_threads";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { pageText } from "./pdf-text.js";
 
-let doc;
+let loadingTask;
 try {
-  doc = await getDocument({ ...workerData.documentOptions, data: workerData.data }).promise;
+  loadingTask = getDocument({ ...workerData.documentOptions, data: workerData.data });
+  const doc = await loadingTask.promise;
   if (doc.numPages > workerData.maxPages) throw new Error("PDF_PAGE_LIMIT");
   const halaman = [];
   let characters = 0;
@@ -35,4 +36,8 @@ try {
   parentPort.postMessage({ halaman, total_halaman: doc.numPages });
 } catch (cause) {
   parentPort.postMessage({ error: cause instanceof Error && /^PDF_/.test(cause.message) ? cause.message : "PDF_EXTRACTION_FAILED" });
-} finally { await doc?.destroy(); }
+} finally {
+  // pdfjs 6 tidak punya PDFDocumentProxy.destroy(); pemanggilannya dulu melempar TypeError sesudah
+  // hasil dikirim, dan sesekali galat itu tiba di induk lebih dulu daripada hasilnya.
+  await loadingTask?.destroy().catch(() => undefined);
+}
