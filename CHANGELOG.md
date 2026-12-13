@@ -6,6 +6,38 @@ alat ini dalam tulisannya demi reproduktibilitas.
 
 ## Belum dirilis
 
+## [0.9.0] - 2026-12-13
+
+Rilis pertama sejak 0.8.1 yang diberi tag. Menggabungkan ruang riset v2, jalur Tanya publik,
+dan penutupan gate keamanan gabungan.
+
+### Keamanan
+
+- **Bom dekompresi PDF.** `resourceLimits` worker PDF hanya membatasi heap V8, sedangkan hasil
+  dekompresi stream disimpan di ArrayBuffer. PDF 510 KB berisi stream FlateDecode rasio 1:1000
+  membengkakkan proses ke 1,1 GB. Worker kini diawasi lewat `getHeapStatistics()` tiap 25 ms dan
+  dihentikan di atas 96 MB memori eksternal (`PDF_MEMORY_LIMIT`). Gate keamanan gabungan di
+  `docs/launch-readiness.md` ditutup dengan uji yang merah bila pengawasnya dilepas.
+- Dependensi rentan ditambal dan Docker build CI diperbaiki.
+
+### Ditambahkan
+
+- Garis dasar evaluasi luring tanpa AI yang boleh dikutip: `docs/eval-publik.md`.
+- `CITATION.cff` untuk menyitasi versi alat dalam tulisan ilmiah.
+- Jalur Tanya publik: satu panggilan AI dengan cek kutipan persis, pasal kunci per situasi
+  (`kamus-awam.ts`), korpus chat publik v1 termasuk KHES Edisi Revisi 2011 dan klaster
+  ketenagakerjaan UU 6/2023, serta set uji mutu 50 soal.
+
+### Diubah
+
+- Canary mingguan memisahkan sumber yang **diblokir** (tantangan Cloudflare, 403 untuk IP pusat
+  data) dari parser yang **rusak**. Sebelumnya JDIH BPK yang menolak runner GitHub membuat
+  canary merah setiap minggu dan uji asap berhenti dengan TypeError. `HUKUM_SMOKE_KETAT=1`
+  memperlakukan blokir sebagai gagal untuk jalan dari jaringan Indonesia.
+- README menyatakan status gate, Node minimal 24.18, dan bahwa paket npm masih 0.6.0.
+
+### Ruang riset v2
+
 - Profil enam rumpun dan telusur tanpa AI dengan kegagalan sumber terisolasi, cuplikan terbatas,
   serta pemisahan metadata dari bukti isi. Adapter publik JDIHN dan Qanun Aceh menghormati batas akses.
 - Rencana dan penyaringan laporan melalui NDJSON. Tiket HMAC terikat akun, langkah, percobaan,
